@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CampusFlow — Student planner</title><link rel="stylesheet" href="./styles.css"></head>
+<body>
+<header><div class="brand"><span class="logo">CF</span><div><strong>CampusFlow</strong><small>Student planner</small></div></div><button id="theme" class="ghost" aria-label="Toggle dark mode">☾</button></header>
+<main>
+<section class="intro"><div><p class="eyebrow" id="today"></p><h1>Make today count.</h1><p class="muted">Keep coursework, DSA practice, and deadlines in one place.</p></div><button id="add" class="primary">+ New task</button></section>
+<section class="metrics" aria-label="Task overview">
+<article><small>All tasks</small><strong id="total">0</strong></article><article><small>Completed</small><strong id="done">0</strong></article><article><small>Due soon</small><strong id="soon">0</strong></article><article><small>Progress</small><strong id="percent">0%</strong><div class="progress"><div id="bar"></div></div></article>
+</section>
+<section class="panel"><div class="panel-head"><h2>Your tasks</h2><div class="filters"><label class="sr-only" for="search">Search tasks</label><input id="search" placeholder="Search tasks…" type="search"><label class="sr-only" for="filter">Filter status</label><select id="filter"><option value="all">All statuses</option><option value="open">In progress</option><option value="done">Completed</option></select></div></div><div id="tasks" aria-live="polite"></div></section>
+<aside class="note"><span>✦</span><p><strong>Small steps, every day.</strong><br>Set a priority and deadline to make your next study session easier.</p></aside>
+</main>
+<dialog id="editor"><form id="task-form"><h2 id="form-title">Create a task</h2><label>Task name<input id="title" name="title" required maxlength="100" placeholder="e.g. Practice binary trees"></label><label>Category<select id="category"><option>DSA</option><option>Coursework</option><option>Development</option><option>Personal</option></select></label><div class="form-row"><label>Deadline<input id="due" type="date"></label><label>Priority<select id="priority"><option>Medium</option><option>High</option><option>Low</option></select></label></div><p id="error" role="alert"></p><div class="actions"><button type="button" id="cancel" class="ghost">Cancel</button><button class="primary" type="submit">Save task</button></div></form></dialog>
+<footer>CampusFlow · stored on this device</footer><script type="module" src="./app.mjs"></script>
+</body></html>
